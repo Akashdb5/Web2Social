@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Web2Social",
+  "description": "Transform any web page into social-ready content for every major platform using Chrome's on-device AI.",
+  "version": "2.0.0",
+  "action": {
+    "default_title": "Web2Social",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "src/panel.html"
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "permissions": [
+    "identity",
+    "scripting",
+    "tabs",
+    "storage",
+    "activeTab",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "https://www.googleapis.com/*"
+  ],
+  "oauth2": {
+    "client_id": "608851248071-xxx.apps.googleusercontent.com",
+    "scopes": [
+      "openid",
+      "email",
+      "profile"
+    ]
+  },
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  }
+}

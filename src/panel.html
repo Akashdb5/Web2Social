@@ -1,0 +1,203 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Web2Social</title>
+    <link rel="stylesheet" href="./panel.css" />
+  </head>
+
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <img
+            src="../assets/icon48.png"
+            alt="Web2Social logo"
+            class="brand-logo"
+          />
+          <div class="brand-copy">
+            <h1>Web2Social</h1>
+            <p>Transform any page into platform-ready posts.</p>
+          </div>
+        </div>
+
+        <div class="account">
+          <span id="userDisplay" class="user-display">
+            Checking sign-in state...
+          </span>
+          <div class="auth-actions">
+            <button id="signinBtn" class="btn primary">Sign in</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="card controls">
+        <div class="controls-row">
+          <button id="generateBtn" class="btn primary wide">
+            Generate social content
+          </button>
+          <button id="cancelBtn" class="btn secondary" hidden>Cancel</button>
+        </div>
+
+        <details class="prompt-editor" id="promptEditor">
+          <summary>Advanced: customise the system prompt</summary>
+
+          <label for="systemPrompt" class="prompt-label">
+            System prompt used for generation
+          </label>
+
+          <textarea id="systemPrompt" class="prompt-input" rows="6"></textarea>
+
+          <div class="prompt-upload">
+            <label for="promptAudioFile" class="prompt-upload-label">
+              <span class="upload-icon" aria-hidden="true">📁</span>
+              <span id="promptAudioFileLabel">Select audio file</span>
+            </label>
+            <input
+              id="promptAudioFile"
+              class="prompt-upload-input"
+              type="file"
+              accept="audio/*"
+            />
+            <span
+              id="promptUploadStatus"
+              class="prompt-status"
+              role="status"
+              aria-live="polite"
+            ></span>
+          </div>
+
+          <div class="prompt-actions">
+            <button
+              id="promptAudioTranscribeBtn"
+              class="btn ghost"
+              type="button"
+            >
+              Transcribe file
+            </button>
+            <button id="resetPromptBtn" class="btn ghost" type="button">
+              Reset to default
+            </button>
+            <button id="savePromptBtn" class="btn secondary" type="button">
+              Save prompt
+            </button>
+          </div>
+        </details>
+
+        <p id="statusMessage" class="status-message">
+          Ready when you are.
+        </p>
+      </section>
+
+      <nav class="tabs" role="tablist">
+        <button
+          class="tab current"
+          role="tab"
+          aria-selected="true"
+          data-target="progressTab"
+        >
+          Progress
+        </button>
+        <button
+          class="tab"
+          role="tab"
+          aria-selected="false"
+          data-target="historyTab"
+        >
+          History
+        </button>
+      </nav>
+
+      <section id="progressTab" class="tab-panel current" role="tabpanel">
+        <section class="card progress-card">
+          <h2>Workflow</h2>
+          <ul id="progressList" class="progress-list"></ul>
+        </section>
+
+        <section class="card results-card">
+          <div class="results-header">
+            <h2>Current Output</h2>
+            <button id="copyAllBtn" class="btn ghost" type="button">
+              Copy all
+            </button>
+          </div>
+
+          <p id="resultsPlaceholder" class="placeholder">
+            Run the workflow to see platform-specific content and storyboard
+            scenes.
+          </p>
+          <div id="currentResults" class="results-grid" hidden></div>
+        </section>
+      </section>
+
+      <section id="historyTab" class="tab-panel" role="tabpanel" hidden>
+        <section class="card history-card">
+          <div class="history-header">
+            <h2>Saved Runs</h2>
+            <button id="clearHistoryBtn" class="btn ghost" type="button">
+              Clear history
+            </button>
+          </div>
+
+          <p id="historyPlaceholder" class="placeholder">
+            Generate content to build your history. Your five most recent runs
+            will appear here.
+          </p>
+
+          <div id="historyList" class="history-list"></div>
+        </section>
+      </section>
+    </div>
+
+    <!-- Templates -->
+    <template id="platformCardTemplate">
+      <article class="platform-card">
+        <header class="platform-card-header">
+          <h3 class="platform-title"></h3>
+          <button class="btn ghost copy-btn" type="button">Copy</button>
+        </header>
+        <div class="platform-content"></div>
+      </article>
+    </template>
+
+    <template id="historyItemTemplate">
+      <article class="history-item">
+        <header class="history-item-header">
+          <div>
+            <h3 class="history-title"></h3>
+            <p class="history-meta"></p>
+          </div>
+        </header>
+        <details class="history-summary" open>
+          <summary>Summary</summary>
+          <pre class="history-summary-text"></pre>
+        </details>
+        <div class="history-base"></div>
+        <div class="history-platforms"></div>
+      </article>
+    </template>
+
+    <!-- ✅ External modules only — CSP-safe -->
+    <script type="module" src="./panel.js" defer></script>
+    <script type="module" src="./ai/promptMic.js" defer></script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
